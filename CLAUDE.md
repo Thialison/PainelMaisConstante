@@ -26,6 +26,8 @@ npm run build   # confere tipos e gera as páginas
 npm run lint
 ```
 
+Se uma mudança no `globals.css` não aparecer depois do build, apagar a pasta `.next` e rodar `npm run build` de novo (o cache do Turbopack já guardou o CSS antigo uma vez).
+
 ## Onde fica cada coisa
 
 | Caminho | O que é |
@@ -45,7 +47,7 @@ npm run lint
 
 1. **Marca: +Constante, não a do modelo original.** O pedido veio de um texto pronto de outra criadora (@eu.ilka); foi adaptado para o @maisconstante, com ganchos, concorrentes e tendências do mercado de software para nutricionistas.
 2. **Modo claro e escuro, com o escuro como padrão.** Botões Claro, Escuro e Sistema (segue o aparelho) no pé da barra lateral no computador e no topo no celular (`src/components/escolher-tema.tsx`). A escolha fica no navegador (`painel:tema`). As cores do claro ficam em `:root` e as do escuro em `.dark` (`globals.css`). Um script no `<head>` (`SCRIPT_TEMA` em `src/lib/tema.ts`) põe ou tira a classe `dark` do `<html>` antes da primeira pintura, para não piscar, como manda o guia "Preventing Flash" do Next.js; por isso o `<html>` tem `suppressHydrationWarning`. Cor nova: criar nos dois blocos e usar só pelas variáveis (`bg-primary`, `text-muted-foreground`), nunca hex no componente.
-3. **Cores do trevo.** Escuro: `--primary` é o verde do trevo (`#5E9A5C` do app, clareado para `#6FAE6C` para ler bem no fundo escuro), `--destaque` é o laranja do "+" (`#E8743A`) e o fundo é verde quase preto (`#0B1410`). Claro: `--primary` é o verde-escuro da marca (`#1F5A36`), `--destaque` é o laranja escurecido (`#B8501A`, para o texto ter contraste no branco) e o fundo é branco esverdeado (`#F5F8F4`). O laranja serve só para o que bombou, potencial alto e chamadas. Nos gráficos, a semana atual fica na cor principal e as anteriores apagadas (`--chart-5`), e só a barra da semana atual leva o número em cima.
+3. **Cores do trevo.** Escuro: `--primary` é o verde do trevo (`#5E9A5C` do app, clareado para `#6FAE6C` para ler bem no fundo escuro), `--destaque` é o laranja do "+" (`#E8743A`) e o fundo é verde quase preto (`#0B1410`). Claro: `--primary` é o verde-escuro da marca (`#1F5A36`), `--destaque` é o laranja escurecido (`#B8501A`, para o texto ter contraste no branco) e o fundo é o mesmo degradê do +Constante na web (formato de sistema da Nutri no `app.css` do ThiVita: creme `#FBF8F0` no alto à esquerda até um verde leve da marca embaixo à direita), com a barra lateral branca como o menu do app. No escuro, o mesmo degradê em verdes escuros. O degradê fica em `--fundo` nos dois blocos e é aplicado no `body`, fixo ao rolar. O laranja serve só para o que bombou, potencial alto e chamadas. Nos gráficos, a semana atual fica na cor principal e as anteriores apagadas (`--chart-5`), e só a barra da semana atual leva o número em cima.
 4. **Dados em arquivos JSON no repositório (`dados/`), não num banco.** Começa simples, dá para revisar cada mudança no Git e os comandos do Claude Code conseguem escrever neles. Quando as integrações entrarem, só `src/lib/dados.ts` muda.
 5. **Dados de exemplo marcados.** As métricas do @maisconstante são de exemplo (`"exemplo": true` mostra um aviso na tela). Concorrentes, ganchos com perfil e tendências são reais, da pesquisa de mercado de 24/11/2026, com link para a fonte; os 3 ganchos sem perfil têm a etiqueta "exemplo". Nunca inventar notícia, número ou post de outra pessoa.
 6. **"Bombou" = pelo menos o dobro das views da mediana dos Reels da semana.** Mediana, e não média, para um Reel enorme não esconder os outros (`bombou` em `src/lib/dados.ts`).

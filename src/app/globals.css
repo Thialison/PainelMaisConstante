@@ -38,9 +38,19 @@
   --chart-4: #8aa892;
   --chart-5: #b9cfbc;
 
-  --sidebar: #fbfcfa;
+  --sidebar: #ffffff;
   --sidebar-foreground: #2c4235;
   --sidebar-border: #dbe4d8;
+
+  /* Fundo do +Constante na web (formato de sistema da Nutri, app.css do ThiVita):
+     creme no alto à esquerda indo para um verde bem leve da marca embaixo à direita. */
+  --fundo: linear-gradient(
+    155deg,
+    #fbf8f0 0%,
+    #f2f3e7 38%,
+    color-mix(in srgb, #1f5a36 9%, #eef2e6) 72%,
+    color-mix(in srgb, #1f5a36 18%, #e6eee0) 100%
+  );
 
   color-scheme: light;
 }
@@ -50,6 +60,16 @@
    destaque = laranja do "+" (#E8743A), usado só para o que "bombou" e chamadas */
 .dark {
   color-scheme: dark;
+
+  /* O mesmo degradê do +Constante na web, levado para o escuro: mais claro no alto à esquerda
+     e com um pouco do verde do trevo embaixo à direita. */
+  --fundo: linear-gradient(
+    155deg,
+    #101c16 0%,
+    #0b1410 38%,
+    color-mix(in srgb, #5e9a5c 7%, #0b1410) 72%,
+    color-mix(in srgb, #5e9a5c 14%, #0a130e) 100%
+  );
 
   --background: #0b1410;
   --foreground: #e8efe9;
@@ -128,6 +148,8 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+    background-image: var(--fundo);
+    background-attachment: fixed;
   }
   h1,
   h2,
