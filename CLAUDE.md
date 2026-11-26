@@ -58,8 +58,8 @@ Se uma mudança no `globals.css` não aparecer depois do build, apagar a pasta `
 11. **12 fontes de tendências** em `dados/tendencias.json` (Anthropic, OpenAI, Google DeepMind, Meta AI, The Verge, TechCrunch, MIT Technology Review, Tecnoblog, Canaltech, Olhar Digital, Exame, Meio & Mensagem). Potencial: Alto (IA em nutrição, saúde, ferramentas que a nutri usa ou concorrente), Médio (IA para profissional autônomo), Baixo (o resto).
 12. **shadcn/ui escrito à mão.** O comando `npx shadcn add` não alcançou o site do shadcn na hora de criar o projeto; os componentes de `src/components/ui/` foram escritos iguais aos do shadcn. Em outra máquina, `npx shadcn@latest add <componente>` funciona normalmente com o `components.json`.
 13. **Data de hoje só no navegador.** Com Cache Components, as páginas são geradas no build; ler `new Date()` durante a renderização quebra o build. No calendário, a data vem de `useSyncExternalStore` (no build fica vazia e aparece o mês do primeiro item).
-15. **Vercel com `vercel.json` dizendo `"framework": "nextjs"`.** Na primeira publicação o projeto da Vercel ficou como "Other" e o site respondia 404; o arquivo garante o Next.js mesmo que a configuração do painel da Vercel mude.
 14. **Sem login por enquanto.** O painel só tem dados públicos ou de exemplo. Antes de ligar o Instagram, colocar login (ou proteção de senha da Vercel), porque as métricas passam a ser privadas.
+15. **Vercel com `vercel.json` dizendo `"framework": "nextjs"`.** Na primeira publicação o projeto da Vercel ficou como "Other" e o site respondia 404; o arquivo garante o Next.js mesmo que a configuração do painel da Vercel mude. Endereço: https://painel-maisconstante.vercel.app (projeto `painel-maisconstante`); cada envio para a `main` publica sozinho.
 
 ## Próximos passos
 
