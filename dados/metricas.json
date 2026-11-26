@@ -1,0 +1,23 @@
+{
+  "perfil": "@maisconstante",
+  "exemplo": true,
+  "atualizadoEm": "2026-11-26",
+  "seguidores": 1840,
+  "semanas": [
+    { "semana": "2026-10-05", "views": 4200, "salvamentos": 61, "novosSeguidores": 38, "alcance": 3100 },
+    { "semana": "2026-10-12", "views": 5100, "salvamentos": 74, "novosSeguidores": 45, "alcance": 3800 },
+    { "semana": "2026-10-19", "views": 4700, "salvamentos": 69, "novosSeguidores": 41, "alcance": 3500 },
+    { "semana": "2026-10-26", "views": 6900, "salvamentos": 102, "novosSeguidores": 63, "alcance": 5200 },
+    { "semana": "2026-11-02", "views": 6100, "salvamentos": 88, "novosSeguidores": 52, "alcance": 4600 },
+    { "semana": "2026-11-09", "views": 7800, "salvamentos": 131, "novosSeguidores": 77, "alcance": 5900 },
+    { "semana": "2026-11-16", "views": 9400, "salvamentos": 158, "novosSeguidores": 96, "alcance": 7100 },
+    { "semana": "2026-11-23", "views": 12600, "salvamentos": 214, "novosSeguidores": 141, "alcance": 9800 }
+  ],
+  "reelsDaSemana": [
+    { "id": "r1", "titulo": "O app com o SEU nome no celular da paciente", "data": "2026-11-23", "views": 5400, "salvamentos": 96, "compartilhamentos": 61, "novosSeguidores": 72 },
+    { "id": "r2", "titulo": "Pare de mandar o plano em PDF", "data": "2026-11-24", "views": 3100, "salvamentos": 54, "compartilhamentos": 22, "novosSeguidores": 31 },
+    { "id": "r3", "titulo": "Nutri, confessa: qual desculpa você mais ouve?", "data": "2026-11-25", "views": 1900, "salvamentos": 28, "compartilhamentos": 15, "novosSeguidores": 17 },
+    { "id": "r4", "titulo": "Como a paciente marca o que comeu", "data": "2026-11-26", "views": 1300, "salvamentos": 25, "compartilhamentos": 6, "novosSeguidores": 12 },
+    { "id": "r5", "titulo": "Bastidores: um dia montando o +Constante", "data": "2026-11-26", "views": 900, "salvamentos": 11, "compartilhamentos": 4, "novosSeguidores": 9 }
+  ]
+}

@@ -1,26 +1,96 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+/* Sempre no modo escuro: a classe "dark" fica fixa no <html> (layout.tsx). */
+@custom-variant dark (&:is(.dark *));
+
+/* Cores do +Constante no escuro.
+   primary = verde do trevo (#5E9A5C, um pouco mais claro para ler no fundo escuro)
+   destaque = laranja do "+" (#E8743A), usado só para o que "bombou" e chamadas */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  --background: #0b1410;
+  --foreground: #e8efe9;
+  --card: #111d17;
+  --card-foreground: #e8efe9;
+  --popover: #13211a;
+  --popover-foreground: #e8efe9;
+  --primary: #6fae6c;
+  --primary-foreground: #08130d;
+  --secondary: #1a2a21;
+  --secondary-foreground: #e8efe9;
+  --muted: #16251d;
+  --muted-foreground: #93a89a;
+  --accent: #1d3326;
+  --accent-foreground: #e8efe9;
+  --destaque: #e8743a;
+  --destaque-foreground: #1b0d05;
+  --destructive: #e5534b;
+  --border: #213429;
+  --input: #2a4033;
+  --ring: #6fae6c;
+
+  --chart-1: #6fae6c;
+  --chart-2: #e8743a;
+  --chart-3: #9cc7a0;
+  --chart-4: #c8d6cc;
+  --chart-5: #3e6b4a;
+
+  --sidebar: #0e1a14;
+  --sidebar-foreground: #c9d6cd;
+  --sidebar-border: #1c2d23;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destaque: var(--destaque);
+  --color-destaque-foreground: var(--destaque-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-manrope);
+  --font-titulo: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-titulo tracking-tight;
+  }
 }

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "g-dietbox-proteina",
+    "salvoEm": "2026-11-24",
+    "transcricao": "Nutri, confessa: quantas vezes você já ouviu \"a proteína eu bati, o resto eu vejo depois\"?",
+    "modelo": "[Público], confessa: quantas vezes você já ouviu \"[frase que todo cliente repete]\"?",
+    "tipo": "Identificação",
+    "formato": "Reel",
+    "origem": {
+      "perfil": "@dietbox.me",
+      "link": "https://www.instagram.com/reel/DfsACteRvkC/",
+      "data": "2026-11-13",
+      "curtidas": 677,
+      "comentarios": 7
+    },
+    "tags": ["rotina da nutri", "humor"]
+  },
+  {
+    "id": "g-dietsystem-exames",
+    "salvoEm": "2026-11-24",
+    "transcricao": "Seis páginas de exames no WhatsApp às dez da noite. E a consulta é amanhã de manhã. Por onde você começa?",
+    "modelo": "[Quantidade] de [tarefa chata] no [lugar] às [hora ruim]. E [prazo apertado]. Por onde você começa?",
+    "tipo": "Dor",
+    "formato": "Reel",
+    "origem": {
+      "perfil": "@dietsystem.com.br",
+      "link": "https://www.instagram.com/reel/DgFyxl8iTOP/",
+      "data": "2026-11-23",
+      "curtidas": 11,
+      "comentarios": 1
+    },
+    "tags": ["exames", "IA", "rotina da nutri"]
+  },
+  {
+    "id": "g-webdiet-mercado",
+    "salvoEm": "2026-11-24",
+    "transcricao": "Com mais de 250 mil nutricionistas no Brasil, é normal bater aquela sensação de que o mercado saturou.",
+    "modelo": "Com mais de [número] [profissionais] no Brasil, é normal sentir que [medo comum]. Mas [virada].",
+    "tipo": "Contraste",
+    "formato": "Reel",
+    "origem": {
+      "perfil": "@webdiet.com.br",
+      "link": "https://www.instagram.com/reel/Df2N8gUhT4U/",
+      "data": "2026-11-17",
+      "curtidas": 236,
+      "comentarios": 36
+    },
+    "tags": ["carreira", "mercado"]
+  },
+  {
+    "id": "g-dietitian-claude",
+    "salvoEm": "2026-11-24",
+    "transcricao": "Lançamos o Claude para Nutricionistas. Crie e altere planos alimentares direto do chat com o Claude.",
+    "modelo": "Agora dá para [tarefa demorada] direto do [ferramenta que todo mundo já usa].",
+    "tipo": "Novidade",
+    "formato": "Reel",
+    "origem": {
+      "perfil": "@dietitian.io",
+      "link": "https://www.instagram.com/reel/DgAgopyRb95/",
+      "data": "2026-11-21",
+      "curtidas": 255,
+      "comentarios": 25
+    },
+    "tags": ["IA", "lançamento"]
+  },
+  {
+    "id": "g-dietitian-chatgpt",
+    "salvoEm": "2026-11-24",
+    "transcricao": "O ChatGPT agora também trabalha no seu consultório!",
+    "modelo": "O [ferramenta famosa] agora também [trabalha / ajuda] no seu [lugar de trabalho]!",
+    "tipo": "Novidade",
+    "formato": "Carrossel",
+    "origem": {
+      "perfil": "@dietitian.io",
+      "link": "https://www.instagram.com/p/DgGYxZvGFmi/",
+      "data": "2026-11-23",
+      "curtidas": 201,
+      "comentarios": 39
+    },
+    "tags": ["IA", "lançamento"]
+  },
+  {
+    "id": "g-exemplo-some",
+    "salvoEm": "2026-11-26",
+    "transcricao": "Sua paciente não some porque não gosta de você. Ela some porque fica 30 dias sem notícia sua.",
+    "modelo": "[Seu cliente] não [comportamento ruim] porque [motivo que todo mundo pensa]. [Faz isso] porque [motivo real].",
+    "tipo": "Contraste",
+    "formato": "Reel",
+    "origem": { "perfil": "exemplo" },
+    "tags": ["adesão", "entre consultas"],
+    "exemplo": true
+  },
+  {
+    "id": "g-exemplo-tres-mensagens",
+    "salvoEm": "2026-11-26",
+    "transcricao": "3 mensagens que eu mando entre as consultas e que fazem a paciente voltar.",
+    "modelo": "[Número] [coisas] que eu [faço] e que fazem [resultado desejado].",
+    "tipo": "Lista",
+    "formato": "Carrossel",
+    "origem": { "perfil": "exemplo" },
+    "tags": ["adesão", "WhatsApp"],
+    "exemplo": true
+  },
+  {
+    "id": "g-exemplo-pdf",
+    "salvoEm": "2026-11-26",
+    "transcricao": "Pare de mandar o plano alimentar em PDF.",
+    "modelo": "Pare de [hábito comum do seu público].",
+    "tipo": "Erro",
+    "formato": "Reel",
+    "origem": { "perfil": "exemplo" },
+    "tags": ["plano alimentar", "app com a sua marca"],
+    "exemplo": true
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "coletadoEm": "2026-11-24",
+  "como": "Coleta manual no Instagram (perfil, últimos 24 posts e curtidas de alguns posts recentes), feita na pesquisa de mercado de 24/11/2026.",
+  "perfis": [
+    {
+      "perfil": "@webdiet.com.br",
+      "nome": "WebDiet",
+      "seguidores": 124000,
+      "posts": 1286,
+      "ritmo": "cerca de 1 por dia",
+      "linha": "\"Maior ecossistema para nutricionistas do Brasil\"; datas comemorativas; mercado da nutri; teaser do novo WebDiet em janeiro",
+      "melhores": [
+        { "link": "https://www.instagram.com/reel/Df2N8gUhT4U/", "data": "2026-11-17", "formato": "Reel", "resumo": "Com mais de 250 mil nutricionistas no Brasil, o mercado saturou?", "curtidas": 236, "comentarios": 36 },
+        { "link": "https://www.instagram.com/reel/Df5a5mrs57V/", "data": "2026-11-18", "formato": "Reel", "resumo": "Saúde masculina precisa ser prioridade o ano todo", "curtidas": 125, "comentarios": 50 },
+        { "link": "https://www.instagram.com/p/Df97e3Rm31E/", "data": "2026-11-20", "formato": "Carrossel", "resumo": "Culinária afro-brasileira e o ato de comer como cultura", "curtidas": 106, "comentarios": 3 },
+        { "link": "https://www.instagram.com/reel/DgIQZ7eBVKU/", "data": "2026-11-24", "formato": "Reel", "resumo": "O WebDiet que você conhece, de um jeito que nunca viu: em janeiro", "curtidas": 90, "comentarios": 19 }
+      ]
+    },
+    {
+      "perfil": "@dietbox.me",
+      "nome": "Dietbox",
+      "seguidores": 112000,
+      "posts": 2848,
+      "ritmo": "cerca de 6 por semana",
+      "linha": "\"Software pioneiro do nutri\"; DB Friday; memes e bingo do nutri; como divulgar o consultório",
+      "melhores": [
+        { "link": "https://www.instagram.com/reel/DfsACteRvkC/", "data": "2026-11-13", "formato": "Reel", "resumo": "Nutri, confessa: \"a proteína eu bati, o resto eu vejo depois\"", "curtidas": 677, "comentarios": 7 },
+        { "link": "https://www.instagram.com/p/DfuS6sMkXWg/", "data": "2026-11-13", "formato": "Carrossel", "resumo": "Anamnese boa já é prevenção (Dia Mundial da Diabetes)", "curtidas": 57, "comentarios": 0 },
+        { "link": "https://www.instagram.com/p/Df7hhyIkX0q/", "data": "2026-11-19", "formato": "Carrossel", "resumo": "Black Friday no consultório sem baixar o preço", "curtidas": 29, "comentarios": 1 }
+      ]
+    },
+    {
+      "perfil": "@dietitian.io",
+      "nome": "Dietitian",
+      "seguidores": 22000,
+      "posts": 77,
+      "ritmo": "2 a 3 por semana",
+      "linha": "\"O mais inovador software de nutrição\"; lançamentos de IA; parcerias com estudantes com cupom",
+      "melhores": [
+        { "link": "https://www.instagram.com/reel/DgAgopyRb95/", "data": "2026-11-21", "formato": "Reel", "resumo": "Lançamos o Claude para Nutricionistas", "curtidas": 255, "comentarios": 25 },
+        { "link": "https://www.instagram.com/p/DgGYxZvGFmi/", "data": "2026-11-23", "formato": "Carrossel", "resumo": "O ChatGPT agora também trabalha no seu consultório", "curtidas": 201, "comentarios": 39 }
+      ]
+    },
+    {
+      "perfil": "@nutrio.com.br",
+      "nome": "Nutrio",
+      "seguidores": 5800,
+      "posts": 72,
+      "ritmo": "cerca de 1 a cada 2 semanas",
+      "linha": "Software completo com IA; depoimentos de nutris",
+      "melhores": []
+    },
+    {
+      "perfil": "@dietsystem.com.br",
+      "nome": "DietSystem",
+      "seguidores": 5200,
+      "posts": 55,
+      "ritmo": "cerca de 3 por semana",
+      "linha": "Dores da rotina da nutri; \"5 softwares em 1\"",
+      "melhores": [
+        { "link": "https://www.instagram.com/reel/DgFyxl8iTOP/", "data": "2026-11-23", "formato": "Reel", "resumo": "Seis páginas de exames no WhatsApp às dez da noite", "curtidas": 11, "comentarios": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "atualizadoEm": "2026-11-26",
+  "fontes": [
+    { "nome": "Anthropic News", "link": "https://www.anthropic.com/news" },
+    { "nome": "OpenAI News", "link": "https://openai.com/news/" },
+    { "nome": "Google DeepMind Blog", "link": "https://deepmind.google/discover/blog/" },
+    { "nome": "Meta AI Blog", "link": "https://ai.meta.com/blog/" },
+    { "nome": "The Verge · IA", "link": "https://www.theverge.com/ai-artificial-intelligence" },
+    { "nome": "TechCrunch · IA", "link": "https://techcrunch.com/category/artificial-intelligence/" },
+    { "nome": "MIT Technology Review", "link": "https://www.technologyreview.com/topic/artificial-intelligence/" },
+    { "nome": "Tecnoblog", "link": "https://tecnoblog.net/" },
+    { "nome": "Canaltech", "link": "https://canaltech.com.br/" },
+    { "nome": "Olhar Digital", "link": "https://olhardigital.com.br/" },
+    { "nome": "Exame · Inteligência Artificial", "link": "https://exame.com/inteligencia-artificial/" },
+    { "nome": "Meio & Mensagem", "link": "https://www.meioemensagem.com.br/" }
+  ],
+  "itens": [
+    {
+      "id": "t-dietitian-chatgpt",
+      "data": "2026-11-23",
+      "titulo": "Dietitian, software para nutricionistas, chega ao ChatGPT",
+      "resumo": "A Dietitian anunciou que o software agora funciona dentro do ChatGPT, dois dias depois da integração com o Claude.",
+      "fonte": "Instagram @dietitian.io",
+      "link": "https://www.instagram.com/p/DgGYxZvGFmi/",
+      "potencial": "Alto",
+      "ganchoSugerido": "Seu concorrente já colocou IA no consultório. E você ainda digita o plano à mão?"
+    },
+    {
+      "id": "t-dietitian-claude",
+      "data": "2026-11-21",
+      "titulo": "Dietitian lança integração com o Claude para criar planos alimentares pelo chat",
+      "resumo": "A nutri cria e altera planos, relembra consultas e gera materiais conversando com o Claude.",
+      "fonte": "Instagram @dietitian.io",
+      "link": "https://www.instagram.com/reel/DgAgopyRb95/",
+      "potencial": "Alto",
+      "ganchoSugerido": "Agora dá para montar o plano alimentar conversando com a IA. Mas a paciente segue?"
+    },
+    {
+      "id": "t-webdiet-janeiro",
+      "data": "2026-11-24",
+      "titulo": "WebDiet anuncia um \"novo WebDiet\" para janeiro de 2027",
+      "resumo": "Teaser no Instagram promete uma versão nova do software, sem detalhes.",
+      "fonte": "Instagram @webdiet.com.br",
+      "link": "https://www.instagram.com/reel/DgIQZ7eBVKU/",
+      "potencial": "Médio",
+      "ganchoSugerido": "Todo software de nutri vai mudar em 2027. O que a sua paciente vai ver de diferente?"
+    },
+    {
+      "id": "t-anthropic-acesso",
+      "data": "2026-07-01",
+      "titulo": "Anthropic restaura o acesso ao Claude Fable 5 e Mythos 5",
+      "resumo": "O acesso voltou em 1º de julho, depois que o Departamento de Comércio dos EUA retirou o controle de exportação em 30 de junho.",
+      "fonte": "Anthropic News",
+      "link": "https://www.anthropic.com/news/fable-mythos-access",
+      "potencial": "Baixo",
+      "ganchoSugerido": "A IA que a sua concorrente usa pode sair do ar de um dia para o outro?"
+    }
+  ]
+}
