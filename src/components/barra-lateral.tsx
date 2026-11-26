@@ -11,6 +11,7 @@ import {
   Send,
   Users,
 } from "lucide-react";
+import { EscolherTema } from "@/components/escolher-tema";
 import { cn } from "@/lib/utils";
 
 export const PAGINAS = [
@@ -31,7 +32,7 @@ export function BarraLateral() {
       <div className="flex items-center gap-3 px-4 py-4 lg:px-5 lg:py-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/trevo.svg" alt="" className="size-9 shrink-0" />
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <a
             href="https://www.instagram.com/maisconstante/"
             target="_blank"
@@ -42,6 +43,8 @@ export function BarraLateral() {
           </a>
           <p className="text-muted-foreground truncate text-xs">Painel de conteúdo</p>
         </div>
+        {/* No celular o tema fica no topo; no computador, no pé da barra. */}
+        <EscolherTema className="lg:hidden" />
       </div>
 
       <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:pb-0">
@@ -65,7 +68,8 @@ export function BarraLateral() {
         })}
       </nav>
 
-      <div className="mt-auto hidden px-5 py-5 lg:block">
+      <div className="mt-auto hidden space-y-3 px-5 py-5 lg:block">
+        <EscolherTema />
         <div className="bg-muted rounded-lg p-3 text-xs leading-relaxed">
           <p className="text-foreground font-semibold">Dados de exemplo</p>
           <p className="text-muted-foreground mt-1">

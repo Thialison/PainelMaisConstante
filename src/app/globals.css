@@ -1,14 +1,55 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Sempre no modo escuro: a classe "dark" fica fixa no <html> (layout.tsx). */
+/* Modo claro em :root e modo escuro em .dark. A classe "dark" no <html> é posta antes da
+   primeira pintura pelo script do layout.tsx, conforme a escolha guardada (Claro, Escuro ou Sistema). */
 @custom-variant dark (&:is(.dark *));
+
+/* Cores do +Constante no claro.
+   primary = verde-escuro da marca (#1F5A36), que lê bem no fundo branco
+   destaque = laranja do "+" escurecido (#B8501A) para o texto ter contraste no branco */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f5f8f4;
+  --foreground: #10241a;
+  --card: #ffffff;
+  --card-foreground: #10241a;
+  --popover: #ffffff;
+  --popover-foreground: #10241a;
+  --primary: #1f5a36;
+  --primary-foreground: #ffffff;
+  --secondary: #e8efe6;
+  --secondary-foreground: #10241a;
+  --muted: #eef3ec;
+  --muted-foreground: #56695c;
+  --accent: #e3ece1;
+  --accent-foreground: #10241a;
+  --destaque: #b8501a;
+  --destaque-foreground: #ffffff;
+  --destructive: #c4322b;
+  --border: #dbe4d8;
+  --input: #c9d6c6;
+  --ring: #1f5a36;
+
+  --chart-1: #1f5a36;
+  --chart-2: #e8743a;
+  --chart-3: #3f7d4b;
+  --chart-4: #8aa892;
+  --chart-5: #b9cfbc;
+
+  --sidebar: #fbfcfa;
+  --sidebar-foreground: #2c4235;
+  --sidebar-border: #dbe4d8;
+
+  color-scheme: light;
+}
 
 /* Cores do +Constante no escuro.
    primary = verde do trevo (#5E9A5C, um pouco mais claro para ler no fundo escuro)
    destaque = laranja do "+" (#E8743A), usado só para o que "bombou" e chamadas */
-:root {
-  --radius: 0.75rem;
+.dark {
+  color-scheme: dark;
 
   --background: #0b1410;
   --foreground: #e8efe9;

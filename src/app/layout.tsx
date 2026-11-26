@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { BarraLateral } from "@/components/barra-lateral";
+import { SCRIPT_TEMA } from "@/lib/tema";
 import "./globals.css";
 
 // Letras do +Constante servidas pelo próprio painel (sem Google Fonts), as mesmas do app.
@@ -25,7 +26,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`dark ${manrope.variable} ${fraunces.variable} h-full antialiased`}>
+    // "dark" é o padrão no HTML gerado; o script do <head> troca pela escolha guardada antes de pintar,
+    // por isso o suppressHydrationWarning (a classe do <html> pode diferir do que o servidor mandou).
+    <html
+      lang="pt-BR"
+      className={`dark ${manrope.variable} ${fraunces.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA }} />
+      </head>
       <body className="min-h-full">
         <div className="flex min-h-screen flex-col lg:flex-row">
           <BarraLateral />
