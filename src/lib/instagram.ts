@@ -10,6 +10,8 @@ const SEMANAS = 8;
 /** São Paulo está sem horário de verão desde 2019: sempre UTC-3. */
 const FUSO = "-03:00";
 const DIA = 86_400_000;
+/** ID da conta do @maisconstante na API (não é segredo; aparece em Meta for Developers › Gerar tokens de acesso). */
+const ID_MAISCONSTANTE = "17841411895537417";
 
 type ErroMeta = { error?: { message?: string; code?: number } };
 
@@ -116,8 +118,8 @@ async function encontrarConta(token: string): Promise<Conta> {
         );
         return { host, id: eu.user_id ?? eu.id, usuario: eu.username, seguidores: eu.followers_count ?? 0 };
       }
-      // graph.facebook.com: o ID da conta vem de INSTAGRAM_ID ou da Página ligada ao Instagram.
-      let id = process.env.INSTAGRAM_ID;
+      // graph.facebook.com: o ID da conta vem de INSTAGRAM_ID, do @maisconstante ou da Página ligada ao Instagram.
+      let id = process.env.INSTAGRAM_ID || ID_MAISCONSTANTE;
       if (!id) {
         const paginas = await pedir<{ data: { instagram_business_account?: { id: string } }[] }>(
           host, "me/accounts", token, { fields: "instagram_business_account{id}" },
