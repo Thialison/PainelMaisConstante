@@ -20,7 +20,8 @@ export function diaMes(iso: string): string {
 }
 
 /** Variação em % entre dois números, com sinal. */
-export function variacao(atual: number, anterior: number): number {
-  if (!anterior) return 0;
+/** Variação em %; sem número quando a base é zero (de 0 para algo não tem porcentagem). */
+export function variacao(atual: number, anterior: number): number | undefined {
+  if (!anterior) return undefined;
   return Math.round(((atual - anterior) / anterior) * 100);
 }

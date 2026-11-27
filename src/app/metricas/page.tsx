@@ -11,7 +11,15 @@ export default async function PaginaMetricas() {
   const metricas = await carregarMetricas();
   const { semanas, reelsDaSemana } = metricas;
   const [anterior, atual] = semanas.slice(-2);
-  const primeira = semanas[0];
+  // Crescimento contado da primeira semana com views (conta nova começa com semanas zeradas).
+  const base = semanas.find((s) => s.views > 0);
+  const crescimento = base && base !== atual ? variacao(atual.views, base.views) : undefined;
+  const tituloViews =
+    crescimento === undefined || !base
+      ? "Views por semana"
+      : crescimento >= 0
+        ? `Views cresceram ${crescimento}% desde ${diaMes(base.semana)}`
+        : `Views caíram ${-crescimento}% desde ${diaMes(base.semana)}`;
   const reels = [...reelsDaSemana].sort((a, b) => b.views - a.views);
 
   return (
@@ -24,7 +32,7 @@ export default async function PaginaMetricas() {
       <OrigemDosNumeros metricas={metricas} />
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador rotulo="Views" valor={numeroCurto(atual.views)} variacao={variacao(atual.views, anterior.views)} detalhe="sobre a semana passada" />
+        <Indicador rotulo="Views" valor={numeroCurto(atual.views)} variacao={variacao(atual.views, anterior.views)} detalhe={anterior.views ? "sobre a semana passada" : undefined} />
         <Indicador rotulo="Salvamentos" valor={numeroCurto(atual.salvamentos)} variacao={variacao(atual.salvamentos, anterior.salvamentos)} />
         <Indicador rotulo="Novos seguidores" valor={`+${atual.novosSeguidores}`} variacao={variacao(atual.novosSeguidores, anterior.novosSeguidores)} detalhe={`${numeroCurto(metricas.seguidores)} no total`} />
         <Indicador rotulo="Alcance" valor={numeroCurto(atual.alcance)} variacao={variacao(atual.alcance, anterior.alcance)} />
@@ -33,7 +41,7 @@ export default async function PaginaMetricas() {
       <section className="mt-6 grid gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <CardHeader>
-            <CardTitle>Views cresceram {variacao(atual.views, primeira.views)}% em {semanas.length} semanas</CardTitle>
+            <CardTitle>{tituloViews}</CardTitle>
             <CardDescription>Views por semana; a semana atual em verde</CardDescription>
           </CardHeader>
           <CardContent>

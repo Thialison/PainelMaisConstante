@@ -25,7 +25,7 @@ export default async function VisaoGeral() {
       />
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Indicador rotulo="Views" valor={numeroCurto(atual.views)} variacao={variacao(atual.views, anterior.views)} detalhe="sobre a semana passada" />
+        <Indicador rotulo="Views" valor={numeroCurto(atual.views)} variacao={variacao(atual.views, anterior.views)} detalhe={anterior.views ? "sobre a semana passada" : undefined} />
         <Indicador rotulo="Salvamentos" valor={numeroCurto(atual.salvamentos)} variacao={variacao(atual.salvamentos, anterior.salvamentos)} />
         <Indicador rotulo="Novos seguidores" valor={`+${atual.novosSeguidores}`} variacao={variacao(atual.novosSeguidores, anterior.novosSeguidores)} />
         <Indicador rotulo="Bombaram" valor={String(quentes.length)} detalhe={`de ${metricas.reelsDaSemana.length} Reels`} />
