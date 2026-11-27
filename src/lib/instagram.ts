@@ -227,3 +227,65 @@ export async function buscarMetricas(token: string, agora = Date.now()): Promise
     aviso: faltou.size ? `O Instagram não mandou: ${[...faltou].join(", ")}. Esses números aparecem como 0.` : undefined,
   };
 }
+
+// ---------- Concorrentes (Business Discovery) ----------
+// Lê dados públicos de outro perfil profissional pela conta do @maisconstante. Só existe em graph.facebook.com.
+
+type PostPublico = {
+  caption?: string;
+  like_count?: number;
+  comments_count?: number;
+  timestamp: string;
+  permalink: string;
+  media_type?: string;
+  media_product_type?: string;
+};
+
+export type PerfilPublico = {
+  usuario: string;
+  nome?: string;
+  seguidores: number;
+  posts: number;
+  recentes: PostPublico[];
+};
+
+/** Ritmo de postagem em palavras, a partir das datas dos posts recentes (últimas 4 semanas). */
+export function ritmoDe(datas: string[], agora: number): string {
+  const n = datas.filter((d) => agora - Date.parse(d) <= 28 * DIA).length;
+  if (n === 0) return "nenhum post nas últimas 4 semanas";
+  const porSemana = n / 4;
+  if (porSemana >= 6.5) return "cerca de 1 por dia ou mais";
+  if (porSemana >= 1) return `cerca de ${Math.round(porSemana)} por semana`;
+  return `cerca de 1 a cada ${Math.round(4 / n)} semanas`;
+}
+
+export function formatoDe(p: PostPublico): "Reel" | "Carrossel" | "Foto" {
+  if (p.media_product_type === "REELS") return "Reel";
+  if (p.media_type === "CAROUSEL_ALBUM") return "Carrossel";
+  return "Foto";
+}
+
+export async function buscarPerfilPublico(token: string, usuario: string): Promise<PerfilPublico> {
+  const id = process.env.INSTAGRAM_ID || ID_MAISCONSTANTE;
+  const campos =
+    `business_discovery.username(${usuario}){username,name,followers_count,media_count,` +
+    `media.limit(25){caption,like_count,comments_count,timestamp,permalink,media_type,media_product_type}}`;
+  const r = await pedir<{
+    business_discovery?: {
+      username: string;
+      name?: string;
+      followers_count?: number;
+      media_count?: number;
+      media?: { data: PostPublico[] };
+    };
+  }>("https://graph.facebook.com", id, token, { fields: campos });
+  const bd = r.business_discovery;
+  if (!bd) throw new ErroInstagram(`o Instagram não mandou dados de @${usuario}`);
+  return {
+    usuario: bd.username,
+    nome: bd.name,
+    seguidores: bd.followers_count ?? 0,
+    posts: bd.media_count ?? 0,
+    recentes: bd.media?.data ?? [],
+  };
+}
