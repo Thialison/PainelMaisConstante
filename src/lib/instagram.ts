@@ -118,15 +118,8 @@ async function encontrarConta(token: string): Promise<Conta> {
         );
         return { host, id: eu.user_id ?? eu.id, usuario: eu.username, seguidores: eu.followers_count ?? 0 };
       }
-      // graph.facebook.com: o ID da conta vem de INSTAGRAM_ID, do @maisconstante ou da Página ligada ao Instagram.
-      let id = process.env.INSTAGRAM_ID || ID_MAISCONSTANTE;
-      if (!id) {
-        const paginas = await pedir<{ data: { instagram_business_account?: { id: string } }[] }>(
-          host, "me/accounts", token, { fields: "instagram_business_account{id}" },
-        );
-        id = paginas.data.find((p) => p.instagram_business_account)?.instagram_business_account?.id;
-        if (!id) throw new ErroInstagram("nenhuma conta do Instagram ligada a este token (defina INSTAGRAM_ID)");
-      }
+      // graph.facebook.com: o token não vê Páginas, então o ID da conta vem de INSTAGRAM_ID ou é o do @maisconstante.
+      const id = process.env.INSTAGRAM_ID || ID_MAISCONSTANTE;
       const conta = await pedir<{ username: string; followers_count?: number }>(host, id, token, {
         fields: "username,followers_count",
       });
