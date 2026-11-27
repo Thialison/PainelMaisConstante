@@ -3,10 +3,12 @@ import { GraficoSemanas } from "@/components/grafico-semanas";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { bombou, metricas } from "@/lib/dados";
+import { bombou, carregarMetricas } from "@/lib/dados";
+import type { Metricas } from "@/lib/tipos";
 import { diaMes, numeroCurto, variacao } from "@/lib/utils";
 
-export default function PaginaMetricas() {
+export default async function PaginaMetricas() {
+  const metricas = await carregarMetricas();
   const { semanas, reelsDaSemana } = metricas;
   const [anterior, atual] = semanas.slice(-2);
   const primeira = semanas[0];
@@ -19,11 +21,7 @@ export default function PaginaMetricas() {
         descricao={`Semana de ${diaMes(atual.semana)} no ${metricas.perfil}, comparada com a anterior. Um Reel "bombou" quando teve pelo menos o dobro das views da mediana da semana.`}
       />
 
-      {metricas.exemplo ? (
-        <p className="bg-destaque/10 text-destaque mb-5 rounded-lg px-4 py-2 text-sm">
-          Números de exemplo. Eles passam a ser reais quando o Instagram for ligado (ver CLAUDE.md).
-        </p>
-      ) : null}
+      <OrigemDosNumeros metricas={metricas} />
 
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Indicador rotulo="Views" valor={numeroCurto(atual.views)} variacao={variacao(atual.views, anterior.views)} detalhe="sobre a semana passada" />
@@ -56,7 +54,7 @@ export default function PaginaMetricas() {
       <Card className="mt-6">
         <CardHeader>
           <CardTitle>Reels da semana</CardTitle>
-          <CardDescription>Do mais visto ao menos visto</CardDescription>
+          <CardDescription>{metricas.reelsPeriodo ? `${metricas.reelsPeriodo}, do mais visto ao menos visto` : "Do mais visto ao menos visto"}</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -67,7 +65,7 @@ export default function PaginaMetricas() {
                 <TableHead className="text-right">Views</TableHead>
                 <TableHead className="text-right">Salvamentos</TableHead>
                 <TableHead className="text-right">Compart.</TableHead>
-                <TableHead className="text-right">Novos seguidores</TableHead>
+                <TableHead className="text-right" title="O Instagram não informa seguidores por Reel">Novos seguidores</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -75,7 +73,13 @@ export default function PaginaMetricas() {
                 <TableRow key={r.id}>
                   <TableCell className="font-semibold">
                     <span className="flex items-center gap-2">
-                      {r.titulo}
+                      {r.link ? (
+                        <a href={r.link} target="_blank" rel="noreferrer" className="hover:text-primary hover:underline">
+                          {r.titulo}
+                        </a>
+                      ) : (
+                        r.titulo
+                      )}
                       {bombou(r, reelsDaSemana) ? <Badge variant="destaque">Bombou</Badge> : null}
                     </span>
                   </TableCell>
@@ -83,7 +87,9 @@ export default function PaginaMetricas() {
                   <TableCell className="text-right tabular-nums">{numeroCurto(r.views)}</TableCell>
                   <TableCell className="text-right tabular-nums">{r.salvamentos}</TableCell>
                   <TableCell className="text-right tabular-nums">{r.compartilhamentos}</TableCell>
-                  <TableCell className="text-right tabular-nums">+{r.novosSeguidores}</TableCell>
+                  <TableCell className="text-muted-foreground text-right tabular-nums">
+                    {r.novosSeguidores === undefined ? "—" : `+${r.novosSeguidores}`}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -91,5 +97,31 @@ export default function PaginaMetricas() {
         </CardContent>
       </Card>
     </>
+  );
+}
+
+/** Diz de onde vieram os números: do Instagram (com a hora da leitura) ou do arquivo de exemplo. */
+function OrigemDosNumeros({ metricas }: { metricas: Metricas }) {
+  if (metricas.fonte === "instagram") {
+    const hora = new Date(metricas.atualizadoEm).toLocaleString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return (
+      <div className="mb-5 space-y-2">
+        <p className="bg-primary/10 text-primary rounded-lg px-4 py-2 text-sm">
+          Números reais do Instagram, lidos em {hora}. Atualizam a cada hora.
+        </p>
+        {metricas.aviso ? <p className="bg-destaque/10 text-destaque rounded-lg px-4 py-2 text-sm">{metricas.aviso}</p> : null}
+      </div>
+    );
+  }
+  return (
+    <p className="bg-destaque/10 text-destaque mb-5 rounded-lg px-4 py-2 text-sm">
+      {metricas.aviso ? `${metricas.aviso.replace(/\.$/, "")}. ` : ""}Por enquanto, os números abaixo são de exemplo.
+    </p>
   );
 }

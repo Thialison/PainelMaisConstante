@@ -3,10 +3,11 @@ import { ArrowRight, Flame, Newspaper, Send } from "lucide-react";
 import { Cabecalho, Indicador } from "@/components/cabecalho";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { agendados, bombou, calendario, ganchos, metricas, tendencias } from "@/lib/dados";
+import { agendados, bombou, calendario, carregarMetricas, ganchos, tendencias } from "@/lib/dados";
 import { diaMes, numeroCurto, variacao } from "@/lib/utils";
 
-export default function VisaoGeral() {
+export default async function VisaoGeral() {
+  const metricas = await carregarMetricas();
   const [anterior, atual] = metricas.semanas.slice(-2);
   const quentes = metricas.reelsDaSemana.filter((r) => bombou(r, metricas.reelsDaSemana));
   const proximos = [...agendados]
@@ -89,7 +90,7 @@ export default function VisaoGeral() {
               <Badge variant="destaque">Bombou</Badge>
               <p className="mt-2 font-semibold">{quentes[0].titulo}</p>
               <p className="text-muted-foreground text-sm">
-                {numeroCurto(quentes[0].views)} views · {quentes[0].salvamentos} salvamentos · +{quentes[0].novosSeguidores} seguidores
+                {numeroCurto(quentes[0].views)} views · {quentes[0].salvamentos} salvamentos · {quentes[0].compartilhamentos} compartilhamentos
               </p>
             </div>
             <Link href="/metricas" className="text-primary inline-flex items-center gap-1 text-sm font-semibold">

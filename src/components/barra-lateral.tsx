@@ -71,10 +71,10 @@ export function BarraLateral() {
       <div className="mt-auto hidden space-y-3 px-5 py-5 lg:block">
         <EscolherTema />
         <div className="bg-muted rounded-lg p-3 text-xs leading-relaxed">
-          <p className="text-foreground font-semibold">Dados de exemplo</p>
+          <p className="text-foreground font-semibold">De onde vêm os dados</p>
           <p className="text-muted-foreground mt-1">
-            Os números ficam em <code className="text-primary">dados/</code>. Os comandos do Claude Code
-            (/gancho, /roteiro, /tendencias) atualizam esses arquivos.
+            Métricas: do Instagram, a cada hora. O resto fica em <code className="text-primary">dados/</code>, e os
+            comandos do Claude Code (/gancho, /roteiro, /tendencias) atualizam esses arquivos.
           </p>
         </div>
       </div>

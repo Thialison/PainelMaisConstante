@@ -42,17 +42,25 @@ export type ReelDaSemana = {
   views: number;
   salvamentos: number;
   compartilhamentos: number;
-  novosSeguidores: number;
+  /** O Instagram não informa seguidores por Reel; fica vazio nos dados reais. */
+  novosSeguidores?: number;
   link?: string;
 };
 
 export type Metricas = {
   perfil: string;
   exemplo: boolean;
+  /** "instagram" quando os números vieram da API; senão, do arquivo dados/metricas.json. */
+  fonte?: "instagram" | "arquivo";
+  /** Por que não deu para ler o Instagram, ou o que faltou na resposta dele. */
+  aviso?: string;
+  /** Dia (AAAA-MM-DD) ou data e hora (ISO) da última leitura. */
   atualizadoEm: string;
   seguidores: number;
   semanas: SemanaMetricas[];
   reelsDaSemana: ReelDaSemana[];
+  /** Que Reels estão na tabela (ex.: "Reels dos últimos 7 dias"). */
+  reelsPeriodo?: string;
 };
 
 export type ReelConcorrente = {
