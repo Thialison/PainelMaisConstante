@@ -1,11 +1,15 @@
 import { ExternalLink, Heart, MessageCircle } from "lucide-react";
+import { atualizarConcorrentes } from "@/app/acoes";
+import { BotaoAtualizar } from "@/components/botao-atualizar";
 import { Cabecalho } from "@/components/cabecalho";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { concorrentes } from "@/lib/dados";
+import { carregarConcorrentes } from "@/lib/dados";
+import type { Concorrentes } from "@/lib/tipos";
 import { diaMes, numeroCurto } from "@/lib/utils";
 
-export default function PaginaConcorrentes() {
+export default async function PaginaConcorrentes() {
+  const concorrentes = await carregarConcorrentes();
   // Todos os posts juntos, do mais curtido ao menos, para ver o que funcionou no mercado.
   const ranking = concorrentes.perfis
     .flatMap((p) => p.melhores.map((m) => ({ ...m, perfil: p.perfil, seguidores: p.seguidores })))
@@ -15,14 +19,17 @@ export default function PaginaConcorrentes() {
     <>
       <Cabecalho
         titulo="Concorrentes"
-        descricao={`Os melhores posts dos perfis que você acompanha. Última coleta em ${diaMes(concorrentes.coletadoEm)}; para atualizar, use /concorrentes no Claude Code.`}
+        descricao="Os melhores posts recentes dos perfis que você acompanha. Para incluir ou tirar um perfil, use /concorrentes no Claude Code."
+        acoes={<BotaoAtualizar acao={atualizarConcorrentes} />}
       />
+
+      <OrigemDosNumeros concorrentes={concorrentes} />
 
       <Card>
         <CardHeader>
-          <CardTitle>Melhores posts da semana</CardTitle>
+          <CardTitle>Melhores posts recentes</CardTitle>
           <CardDescription>
-            Curtidas por post e, entre parênteses, curtidas a cada 100 seguidores (mostra quem engaja mais para o tamanho que tem)
+            Os 3 mais curtidos entre os 25 últimos posts de cada perfil. Entre parênteses, curtidas a cada 100 seguidores (mostra quem engaja mais para o tamanho que tem)
           </CardDescription>
         </CardHeader>
         <CardContent className="divide-y">
@@ -75,7 +82,7 @@ export default function PaginaConcorrentes() {
                   );
                 })()
               ) : (
-                <p className="text-muted-foreground">Sem posts medidos na última coleta.</p>
+                <p className="text-muted-foreground">Sem posts recentes.</p>
               )}
             </CardContent>
           </Card>
@@ -84,5 +91,32 @@ export default function PaginaConcorrentes() {
 
       <p className="text-muted-foreground mt-6 text-xs">{concorrentes.como}</p>
     </>
+  );
+}
+
+/** Diz se os números vieram do Instagram (e quando) ou do arquivo da pesquisa. */
+function OrigemDosNumeros({ concorrentes }: { concorrentes: Concorrentes }) {
+  if (concorrentes.fonte === "instagram" && concorrentes.atualizadoEm) {
+    const hora = new Date(concorrentes.atualizadoEm).toLocaleString("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return (
+      <div className="mb-5 space-y-2">
+        <p className="bg-primary/10 text-primary rounded-lg px-4 py-2 text-sm">
+          Números do Instagram, lidos em {hora}. Atualizam sozinhos uma vez por dia, ou na hora pelo botão.
+        </p>
+        {concorrentes.aviso ? <p className="bg-destaque/10 text-destaque rounded-lg px-4 py-2 text-sm">{concorrentes.aviso}</p> : null}
+      </div>
+    );
+  }
+  return (
+    <p className="bg-destaque/10 text-destaque mb-5 rounded-lg px-4 py-2 text-sm">
+      {concorrentes.aviso ? `${concorrentes.aviso.replace(/\.$/, "")}. ` : ""}Por enquanto, os números são da coleta de{" "}
+      {diaMes(concorrentes.coletadoEm)}.
+    </p>
   );
 }

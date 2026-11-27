@@ -1,3 +1,5 @@
+import { atualizarMetricas } from "@/app/acoes";
+import { BotaoAtualizar } from "@/components/botao-atualizar";
 import { Cabecalho, Indicador } from "@/components/cabecalho";
 import { GraficoSemanas } from "@/components/grafico-semanas";
 import { Badge } from "@/components/ui/badge";
@@ -27,6 +29,7 @@ export default async function PaginaMetricas() {
       <Cabecalho
         titulo="Métricas"
         descricao={`Semana de ${diaMes(atual.semana)} no ${metricas.perfil}, comparada com a anterior. Um Reel "bombou" quando teve pelo menos o dobro das views da mediana da semana.`}
+        acoes={<BotaoAtualizar acao={atualizarMetricas} />}
       />
 
       <OrigemDosNumeros metricas={metricas} />
@@ -121,7 +124,7 @@ function OrigemDosNumeros({ metricas }: { metricas: Metricas }) {
     return (
       <div className="mb-5 space-y-2">
         <p className="bg-primary/10 text-primary rounded-lg px-4 py-2 text-sm">
-          Números reais do Instagram, lidos em {hora}. Atualizam a cada hora.
+          Números reais do Instagram, lidos em {hora}. Atualizam sozinhos a cada hora, ou na hora pelo botão.
         </p>
         {metricas.aviso ? <p className="bg-destaque/10 text-destaque rounded-lg px-4 py-2 text-sm">{metricas.aviso}</p> : null}
       </div>

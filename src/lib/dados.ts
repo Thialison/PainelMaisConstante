@@ -1,8 +1,9 @@
 // Lê os arquivos de dados/ (JSON no repositório, preenchidos à mão ou pelos comandos do Claude Code).
 // As métricas vêm do Instagram quando existe INSTAGRAM_TOKEN; sem ele, ou se a Meta falhar, do arquivo.
 
-import { cacheLife } from "next/cache";
-import { buscarMetricas } from "./instagram";
+import { cacheLife, cacheTag } from "next/cache";
+import { diaMes } from "./utils";
+import { buscarMetricas, buscarPerfilPublico, concorrenteDoInstagram, hojeSP } from "./instagram";
 
 import ganchosJson from "../../dados/ganchos.json";
 import metricasJson from "../../dados/metricas.json";
@@ -22,7 +23,7 @@ import type {
 
 export const ganchos = ganchosJson as Gancho[];
 const metricasDoArquivo = { ...(metricasJson as Metricas), fonte: "arquivo" } as Metricas;
-export const concorrentes = concorrentesJson as Concorrentes;
+const concorrentesDoArquivo = { ...(concorrentesJson as Concorrentes), fonte: "arquivo" } as Concorrentes;
 export const agendados = agendadosJson as PostAgendado[];
 export const calendario = calendarioJson as ItemCalendario[];
 export const tendencias = tendenciasJson as Tendencias;
@@ -33,6 +34,7 @@ export const tendencias = tendenciasJson as Tendencias;
  */
 export async function carregarMetricas(): Promise<Metricas> {
   "use cache";
+  cacheTag("metricas"); // o botão "Atualizar agora" joga fora esta cópia (src/app/acoes.ts)
   const token = process.env.INSTAGRAM_TOKEN;
   if (!token) {
     cacheLife("hours");
@@ -47,6 +49,48 @@ export async function carregarMetricas(): Promise<Metricas> {
     const motivo = e instanceof Error ? e.message : String(e);
     return { ...metricasDoArquivo, aviso: `Não consegui ler o Instagram: ${motivo}` };
   }
+}
+
+/**
+ * Concorrentes: a lista de perfis, o nome e a linha de conteúdo vêm do arquivo; seguidores, posts,
+ * ritmo e melhores posts vêm do Instagram (Business Discovery). Guardados por 1 dia (cacheLife "days").
+ * Perfil que falhar fica com os números do arquivo; se todos falharem, tenta de novo em minutos.
+ */
+export async function carregarConcorrentes(): Promise<Concorrentes> {
+  "use cache";
+  cacheTag("concorrentes");
+  const token = process.env.INSTAGRAM_TOKEN;
+  if (!token) {
+    cacheLife("days");
+    return concorrentesDoArquivo;
+  }
+  const agora = Date.now();
+  const lidos = await Promise.all(
+    concorrentesDoArquivo.perfis.map(async (p) => {
+      try {
+        const pub = await buscarPerfilPublico(token, p.perfil.replace(/^@/, ""));
+        return { perfil: concorrenteDoInstagram(p, pub, agora), erro: undefined };
+      } catch (e) {
+        return { perfil: p, erro: e instanceof Error ? e.message : String(e) };
+      }
+    }),
+  );
+  const falhas = lidos.filter((l) => l.erro);
+  if (falhas.length === lidos.length) {
+    cacheLife("minutes");
+    return { ...concorrentesDoArquivo, aviso: `Não consegui ler o Instagram: ${falhas[0].erro}` };
+  }
+  cacheLife("days");
+  return {
+    coletadoEm: hojeSP(agora),
+    atualizadoEm: new Date(agora).toISOString(),
+    fonte: "instagram",
+    como: "Lido no Instagram pela API da Meta (Business Discovery): seguidores, número de posts e os 25 posts mais recentes de cada perfil. Nome e linha de conteúdo vêm de dados/concorrentes.json.",
+    aviso: falhas.length
+      ? `Não consegui ler ${falhas.map((f) => f.perfil.perfil).join(", ")}; aparece${falhas.length > 1 ? "m" : ""} com os números de ${diaMes(concorrentesDoArquivo.coletadoEm)}.`
+      : undefined,
+    perfis: lidos.map((l) => l.perfil),
+  };
 }
 
 /**

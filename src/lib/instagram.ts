@@ -3,7 +3,7 @@
 // Roda só no servidor: o token não vai para o navegador.
 
 import "server-only";
-import type { Metricas, ReelDaSemana, SemanaMetricas } from "./tipos";
+import type { Concorrente, Metricas, ReelDaSemana, SemanaMetricas } from "./tipos";
 
 const VERSAO = "v25.0";
 const SEMANAS = 8;
@@ -98,9 +98,9 @@ export function novosSeguidoresDe(dados: ValorInsight[]): number | undefined {
 }
 
 /** Primeira linha da legenda, curta, para servir de título do Reel. */
-export function tituloDaLegenda(legenda: string | undefined): string {
+export function tituloDaLegenda(legenda: string | undefined, semLegenda = "Reel sem legenda"): string {
   const linha = (legenda ?? "").split("\n").map((l) => l.trim()).find(Boolean) ?? "";
-  if (!linha) return "Reel sem legenda";
+  if (!linha) return semLegenda;
   return linha.length > 70 ? `${linha.slice(0, 67).trimEnd()}…` : linha;
 }
 
@@ -250,13 +250,21 @@ export type PerfilPublico = {
 };
 
 /** Ritmo de postagem em palavras, a partir das datas dos posts recentes (últimas 4 semanas). */
-export function ritmoDe(datas: string[], agora: number): string {
-  const n = datas.filter((d) => agora - Date.parse(d) <= 28 * DIA).length;
+export function ritmoDe(datas: string[], agora: number, listaCheia = false): string {
+  const dentro = datas.filter((d) => agora - Date.parse(d) <= 28 * DIA);
+  const n = dentro.length;
   if (n === 0) return "nenhum post nas últimas 4 semanas";
-  const porSemana = n / 4;
+  // Se a lista veio cheia e toda dentro das 4 semanas, mede pelo período que ela cobre.
+  let semanas = 4;
+  if (listaCheia && n === datas.length) {
+    const maisAntigo = Math.min(...dentro.map((d) => Date.parse(d)));
+    semanas = Math.max((agora - maisAntigo) / (7 * DIA), 1 / 7);
+  }
+  const porSemana = n / semanas;
   if (porSemana >= 6.5) return "cerca de 1 por dia ou mais";
   if (porSemana >= 1) return `cerca de ${Math.round(porSemana)} por semana`;
-  return `cerca de 1 a cada ${Math.round(4 / n)} semanas`;
+  const intervalo = Math.round(semanas / n);
+  return intervalo <= 1 ? "cerca de 1 por semana" : `cerca de 1 a cada ${intervalo} semanas`;
 }
 
 export function formatoDe(p: PostPublico): "Reel" | "Carrossel" | "Foto" {
@@ -287,5 +295,27 @@ export async function buscarPerfilPublico(token: string, usuario: string): Promi
     seguidores: bd.followers_count ?? 0,
     posts: bd.media_count ?? 0,
     recentes: bd.media?.data ?? [],
+  };
+}
+
+/** Junta o que a Meta mandou com o que só existe no arquivo (nome e linha de conteúdo). */
+export function concorrenteDoInstagram(arquivo: Concorrente, pub: PerfilPublico, agora: number): Concorrente {
+  const melhores = [...pub.recentes]
+    .sort((a, b) => (b.like_count ?? 0) - (a.like_count ?? 0) || (b.comments_count ?? 0) - (a.comments_count ?? 0))
+    .slice(0, 3)
+    .map((p) => ({
+      link: p.permalink,
+      data: hojeSP(Date.parse(p.timestamp)),
+      formato: formatoDe(p),
+      resumo: tituloDaLegenda(p.caption, "Post sem legenda"),
+      curtidas: p.like_count ?? 0,
+      comentarios: p.comments_count ?? 0,
+    }));
+  return {
+    ...arquivo,
+    seguidores: pub.seguidores,
+    posts: pub.posts,
+    ritmo: ritmoDe(pub.recentes.map((p) => p.timestamp), agora, pub.recentes.length >= 25),
+    melhores,
   };
 }

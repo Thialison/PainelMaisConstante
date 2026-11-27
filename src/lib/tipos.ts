@@ -83,7 +83,14 @@ export type Concorrente = {
 };
 
 export type Concorrentes = {
+  /** Dia da coleta (AAAA-MM-DD). */
   coletadoEm: string;
+  /** Data e hora (ISO) da leitura no Instagram, quando veio de lá. */
+  atualizadoEm?: string;
+  /** "instagram" quando veio da API (Business Discovery); senão, do arquivo dados/concorrentes.json. */
+  fonte?: "instagram" | "arquivo";
+  /** Por que um ou todos os perfis não vieram do Instagram. */
+  aviso?: string;
   como: string;
   perfis: Concorrente[];
 };
